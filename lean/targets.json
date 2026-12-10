@@ -14,12 +14,12 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "For a positive integer $n$, let $P(n)$ be the product of all its nonzero decimal digits, counted with multiplicity, and put $F(n)=P(n)^2$. Write $F^{\\circ t}(n)$ for the $t$-fold iterate, with $F^{\\circ 0}(n)=n$. An integer is a member of Onnis's sequence if $F^{\\circ t}(n)=1$ for some $t\\in\\mathbb{N}$. Its convergence length is the least such $t$.\n\nOnnis's Conjecture 1 states, “There are no perfect square that are term of the sequence with length of convergence equal to 3.”\n\nResolve this conjecture by refuting the following universal assertion:\n$$\\forall n\\in\\mathbb{N},\\quad \\left(n>0\\ \\land\\ (\\exists r\\in\\mathbb{N},\\ n=r^2)\\ \\land\\ (\\exists t\\in\\mathbb{N},\\ F^{\\circ t}(n)=1)\\right)\\Longrightarrow \\neg\\left(F^{\\circ 3}(n)=1\\ \\land\\ \\forall k\\in\\mathbb{N},\\ k<3\\Rightarrow F^{\\circ k}(n)\\ne 1\\right).$$\nThe required proposition is the negation of this entire assertion, equivalently the existence of a positive perfect square whose first arrival at one occurs after exactly three iterations.",
+          "statement": "For a positive integer $n$, let $P(n)$ be the product of all its nonzero decimal digits, counted with multiplicity, and put $F(n)=P(n)^2$. Write $F^{\\circ t}(n)$ for the $t$-fold iterate, with $F^{\\circ 0}(n)=n$. An integer is a member of Onnis's sequence if $F^{\\circ t}(n)=1$ for some $t\\in\\mathbb{N}$. Its convergence length is the least such $t$.\n\nOnnis's Conjecture 1 states, “There are no perfect square that are term of the sequence with length of convergence equal to 3.”\n\nDetermine whether the following universal assertion holds.\n$$\\forall n\\in\\mathbb{N},\\quad \\left(n>0\\ \\land\\ (\\exists r\\in\\mathbb{N},\\ n=r^2)\\ \\land\\ (\\exists t\\in\\mathbb{N},\\ F^{\\circ t}(n)=1)\\right)\\Longrightarrow \\neg\\left(F^{\\circ 3}(n)=1\\ \\land\\ \\forall k\\in\\mathbb{N},\\ k<3\\Rightarrow F^{\\circ k}(n)\\ne 1\\right).$$",
           "title": "Onnis's Conjecture 1 on square integers with convergence length three",
           "value": "The question tests the restriction on convergence lengths of arbitrary positive squares under an arithmetic digit iteration. Its resolution distinguishes arbitrary squares from squares that arise as outputs of an earlier iteration, which is relevant to the separate convergence bound in Section 4."
         },
         "zh": {
-          "statement": "对正整数 $n$，设 $P(n)$ 为其十进制表示中所有非零数位的乘积（重复出现的数位逐次相乘），令 $F(n)=P(n)^2$。以 $F^{\\circ t}(n)$ 表示 $t$ 次迭代，并约定 $F^{\\circ 0}(n)=n$。如果存在 $t\\in\\mathbb{N}$ 使 $F^{\\circ t}(n)=1$，则 $n$ 是 Onnis 数列的一项。满足此条件的最小 $t$ 称为收敛长度。\n\nOnnis 的猜想 1 断言，该数列中不存在收敛长度恰为 3 的完全平方数。\n\n请通过反驳以下全称断言来解决该猜想。\n$$\\forall n\\in\\mathbb{N},\\quad \\left(n>0\\ \\land\\ (\\exists r\\in\\mathbb{N},\\ n=r^2)\\ \\land\\ (\\exists t\\in\\mathbb{N},\\ F^{\\circ t}(n)=1)\\right)\\Longrightarrow \\neg\\left(F^{\\circ 3}(n)=1\\ \\land\\ \\forall k\\in\\mathbb{N},\\ k<3\\Rightarrow F^{\\circ k}(n)\\ne 1\\right).$$\n所求命题为整个断言的否定，等价于存在一个经过恰好三次迭代才首次到达一的正完全平方数。",
+          "statement": "对正整数 $n$，设 $P(n)$ 为其十进制表示中所有非零数位的乘积（重复出现的数位逐次相乘），令 $F(n)=P(n)^2$。以 $F^{\\circ t}(n)$ 表示 $t$ 次迭代，并约定 $F^{\\circ 0}(n)=n$。如果存在 $t\\in\\mathbb{N}$ 使 $F^{\\circ t}(n)=1$，则 $n$ 是 Onnis 数列的一项。满足此条件的最小 $t$ 称为收敛长度。\n\nOnnis 的猜想 1 断言，该数列中不存在收敛长度恰为 3 的完全平方数。\n\n判断以下全称断言是否成立。\n$$\\forall n\\in\\mathbb{N},\\quad \\left(n>0\\ \\land\\ (\\exists r\\in\\mathbb{N},\\ n=r^2)\\ \\land\\ (\\exists t\\in\\mathbb{N},\\ F^{\\circ t}(n)=1)\\right)\\Longrightarrow \\neg\\left(F^{\\circ 3}(n)=1\\ \\land\\ \\forall k\\in\\mathbb{N},\\ k<3\\Rightarrow F^{\\circ k}(n)\\ne 1\\right).$$",
           "title": "Onnis 猜想 1：完全平方数的三步收敛",
           "value": "该问题检验特定数位迭代下任意正完全平方数的收敛长度限制。其解答有助于厘清任意平方数与前一次迭代所得平方数之间的关系，这与第 4 节另行提出的收敛上界有关。"
         }
@@ -31,11 +31,11 @@
         "locator": "arXiv:2203.03381v1 (2022), Section 3, Conjecture 1, page 5. The map and sequence are defined in Section 1.2.",
         "path": "README.md",
         "prior_credit": "Luca Onnis proposed the original conjecture in 2022. The supplied fixed Trureturing formalization establishes its refutation by an explicit square. Historical priority of the counterexample is undetermined.",
-        "revision": "3a6e9d68d062419ee1178d992adcaeaab97392a8",
-        "sha256": "9c9611f3ec99e27b62b59fd01b4ff4ed542f4956d18358f7fe2115dc3200a9b8"
+        "revision": "3a67ff4d80927d5035d69de1c078ce3400cb4046",
+        "sha256": "7b3f7f452488fb7e0465cb2207ae03a53eda2c5584a0f4aa367880717fe08293"
       },
       "state": "preparing",
-      "target_digest": "27eea40187159e30e71b6bac34f3d653f489d3051e3452723d566bbf2e68fe64"
+      "target_digest": "4af503049c4cb93ca3c7be5f735cbe32b68ac303a4830afd6e813f8a3951e13c"
     }
   }
 }
