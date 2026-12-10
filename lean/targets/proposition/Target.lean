@@ -16,4 +16,4 @@ def onnisClaim : Prop :=
   ∀ n : ℕ, 0 < n → (∃ r : ℕ, n = r ^ 2) →
     onnisSequenceMember n → ¬ onnisFirstHit n 3
 
-def wishpool_target_prop : Prop := ¬ onnisClaim
+def wishpool_target_prop : Prop := onnisClaim
