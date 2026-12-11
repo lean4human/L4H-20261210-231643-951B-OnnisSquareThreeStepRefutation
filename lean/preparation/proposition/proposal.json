@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $P(n)$ be the product of all its nonzero decimal digits, counted with multiplicity, and put $F(n)=P(n)^2$.",
+      "id": "digit-map",
+      "lean_fragment": "def onnisNonzeroDigitProduct (n : ℕ) : ℕ :=\n  ((Nat.digits 10 n).filter (fun d => d != 0)).prod\n\ndef onnisStep (n : ℕ) : ℕ := onnisNonzeroDigitProduct n ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $F^{\\circ t}(n)$ for the $t$-fold iterate, with $F^{\\circ 0}(n)=n$. An integer is a member of Onnis's sequence if $F^{\\circ t}(n)=1$ for some $t\\in\\mathbb{N}$. Its convergence length is the least such $t$.",
+      "id": "membership",
+      "lean_fragment": "def onnisSequenceMember (n : ℕ) : Prop :=\n  ∃ t : ℕ, onnisStep^[t] n = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The base is ten and the exponent is two. Discard every zero digit before multiplying. Natural numbers include zero for iteration indices and square roots, and the initial integer is positive. The square root may be any natural number. Exact length three requires $F^{\\circ 3}(n)=1$ and $F^{\\circ k}(n)\\ne 1$ for each $k=0,1,2$.",
+      "id": "first-hit-three",
+      "lean_fragment": "def onnisFirstHit (n t : ℕ) : Prop :=\n  onnisStep^[t] n = 1 ∧ ∀ k : ℕ, k < t → onnisStep^[k] n ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Onnis's Conjecture 1 states, “There are no perfect square that are term of the sequence with length of convergence equal to 3.”\n\nDetermine whether the following universal assertion holds.\n$$\\forall n\\in\\mathbb{N},\\quad \\left(n>0\\ \\land\\ (\\exists r\\in\\mathbb{N},\\ n=r^2)\\ \\land\\ (\\exists t\\in\\mathbb{N},\\ F^{\\circ t}(n)=1)\\right)\\Longrightarrow \\neg\\left(F^{\\circ 3}(n)=1\\ \\land\\ \\forall k\\in\\mathbb{N},\\ k<3\\Rightarrow F^{\\circ k}(n)\\ne 1\\right).$$",
+      "id": "universal-conjecture",
+      "lean_fragment": "def onnisClaim : Prop :=\n  ∀ n : ℕ, 0 < n → (∃ r : ℕ, n = r ^ 2) →\n    onnisSequenceMember n → ¬ onnisFirstHit n 3\n\ndef wishpool_target_prop : Prop := onnisClaim",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a67ff4d80927d5035d69de1c078ce3400cb4046",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full prohibition on three-step convergence for positive perfect-square members of the sequence. It counts the initial value as the zeroth iterate and checks every earlier index when expressing the first hit.",
+      "credit": "Luca Onnis proposed Conjecture 1 in his 2022 paper. A fixed Trureturing theorem refutes the entire conjecture using the square of two hundred thirty-five. The historical priority of the counterexample remains undetermined.",
+      "motivation": "The conjecture asks whether an arbitrary positive perfect square can first reach one after exactly three updates. Each update squares the product of the nonzero decimal digits. The question bears on the separate study of convergence bounds for digit orbits.",
+      "statement": "For a positive integer $n$, let $P(n)$ be the product of all its nonzero decimal digits, counted with multiplicity, and put $F(n)=P(n)^2$. Write $F^{\\circ t}(n)$ for the $t$-fold iterate, with $F^{\\circ 0}(n)=n$. An integer is a member of Onnis's sequence if $F^{\\circ t}(n)=1$ for some $t\\in\\mathbb{N}$. Its convergence length is the least such $t$.\n\nOnnis's Conjecture 1 states, “There are no perfect square that are term of the sequence with length of convergence equal to 3.”\n\nDetermine whether the following universal assertion holds.\n$$\\forall n\\in\\mathbb{N},\\quad \\left(n>0\\ \\land\\ (\\exists r\\in\\mathbb{N},\\ n=r^2)\\ \\land\\ (\\exists t\\in\\mathbb{N},\\ F^{\\circ t}(n)=1)\\right)\\Longrightarrow \\neg\\left(F^{\\circ 3}(n)=1\\ \\land\\ \\forall k\\in\\mathbb{N},\\ k<3\\Rightarrow F^{\\circ k}(n)\\ne 1\\right).$$",
+      "title": "Onnis's Conjecture 1 on square integers with convergence length three"
+    },
+    "zh": {
+      "contribution": "形式化完整保留了原猜想的全称范围，断言所有属于该数列的正完全平方数都不会恰好在第三步首次到达一。初值计作第零次迭代，首次到达的条件逐一排除所有较早的迭代下标。",
+      "credit": "卢卡·翁尼斯在二〇二二年的论文中提出猜想一。Trureturing 在固定版本中以二百三十五的平方为反例，否证了完整猜想。该反例的历史首见归属仍待考。",
+      "motivation": "这项猜想询问是否有正完全平方数在恰好三次迭代后首次到达一。每次迭代将十进制表示中所有非零数位的乘积平方。这个问题也关系到对数位迭代收敛上界的研究。",
+      "statement": "对正整数 $n$，设 $P(n)$ 为其十进制表示中所有非零数位的乘积（重复出现的数位逐次相乘），令 $F(n)=P(n)^2$。以 $F^{\\circ t}(n)$ 表示 $t$ 次迭代，并约定 $F^{\\circ 0}(n)=n$。如果存在 $t\\in\\mathbb{N}$ 使 $F^{\\circ t}(n)=1$，则 $n$ 是 Onnis 数列的一项。满足此条件的最小 $t$ 称为收敛长度。\n\nOnnis 的猜想 1 断言，该数列中不存在收敛长度恰为 3 的完全平方数。\n\n判断以下全称断言是否成立。\n$$\\forall n\\in\\mathbb{N},\\quad \\left(n>0\\ \\land\\ (\\exists r\\in\\mathbb{N},\\ n=r^2)\\ \\land\\ (\\exists t\\in\\mathbb{N},\\ F^{\\circ t}(n)=1)\\right)\\Longrightarrow \\neg\\left(F^{\\circ 3}(n)=1\\ \\land\\ \\forall k\\in\\mathbb{N},\\ k<3\\Rightarrow F^{\\circ k}(n)\\ne 1\\right).$$",
+      "title": "Onnis 猜想 1：完全平方数的三步收敛"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-231643-951B-OnnisSquareThreeStepRefutation",
+  "review_scope": {
+    "boundary_cases": "Positivity excludes zero as an initial value and a zero root cannot produce a positive square. One has first hitting time zero. A hit at step three counts only when the values at zero, one and two all differ from one.",
+    "correspondence": {
+      "conclusion": "Every such initial value fails to have first hitting time exactly three. The statements in the two languages both ask whether this universal prohibition holds.",
+      "correspondence": "The manuscript groups the three antecedents before the implication. Lean uses successive implications with the same three antecedents, then negates the first-hit predicate at three. The target names this universal claim.",
+      "definitions": "Section 1.2 squares the product of all nonzero decimal digits and repeats the resulting map. A finite orbit reaching one gives membership and the least hitting index gives its convergence length.",
+      "hypotheses": "The initial value is an arbitrary positive natural number, with some natural square root and some finite iterate that reaches one.",
+      "reviewer": "site-review-wQIkiG_3FVm4xvegpxKtI344dWfAEEVhRb-r4oYtyog",
+      "scope": "The registration covers the full Section 3 conjecture for arbitrary positive perfect squares. The Section 4 bound, digit-family claims, and variations of the exponent have separate source coordinates.",
+      "source_statement": "Section 3, Conjecture 1 on page 5 of Luca Onnis’s arXiv version 2203.03381v1 prohibits a perfect square in the sequence from having convergence length three."
+    },
+    "dependencies": "The frozen target uses Mathlib’s natural-number digits and iteration definitions and supplies its own predicates. The companion disproof invokes the fixed Trureturing declaration for the negation of the same claim.",
+    "domains": "The initial value is positive, the base is ten, and each digit occurrence contributes once when nonzero. Square roots and iteration indices are natural numbers, including zero.",
+    "nonvacuity": "Onnis gives the square of 7152 with an orbit reaching one in two steps. It satisfies the positivity, square and membership hypotheses. The archived disproof gives a separate square whose first hit is at three.",
+    "preparer": "site-publication-3a67ff4d80927d5035d69de1c078ce3400cb4046",
+    "reviewer": "site-review-wQIkiG_3FVm4xvegpxKtI344dWfAEEVhRb-r4oYtyog",
+    "source_sha256": "7b3f7f452488fb7e0465cb2207ae03a53eda2c5584a0f4aa367880717fe08293",
+    "target_digest": "4af503049c4cb93ca3c7be5f735cbe32b68ac303a4830afd6e813f8a3951e13c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luca Onnis"
+    ],
+    "locator": "arXiv:2203.03381v1 (2022), Section 3, Conjecture 1, page 5. The map and sequence are defined in Section 1.2.",
+    "path": "README.md",
+    "prior_credit": "Luca Onnis proposed the original conjecture in 2022. The supplied fixed Trureturing formalization establishes its refutation by an explicit square. Historical priority of the counterexample is undetermined.",
+    "revision": "3a67ff4d80927d5035d69de1c078ce3400cb4046",
+    "sha256": "7b3f7f452488fb7e0465cb2207ae03a53eda2c5584a0f4aa367880717fe08293"
+  },
+  "source_digest": "7b3f7f452488fb7e0465cb2207ae03a53eda2c5584a0f4aa367880717fe08293",
+  "sources": {
+    "README.md": {
+      "sha256": "7b3f7f452488fb7e0465cb2207ae03a53eda2c5584a0f4aa367880717fe08293"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Logic.Function.Iterate\n\ndef onnisNonzeroDigitProduct (n : ℕ) : ℕ :=\n  ((Nat.digits 10 n).filter (fun d => d != 0)).prod\n\ndef onnisStep (n : ℕ) : ℕ := onnisNonzeroDigitProduct n ^ 2\n\ndef onnisSequenceMember (n : ℕ) : Prop :=\n  ∃ t : ℕ, onnisStep^[t] n = 1\n\ndef onnisFirstHit (n t : ℕ) : Prop :=\n  onnisStep^[t] n = 1 ∧ ∀ k : ℕ, k < t → onnisStep^[k] n ≠ 1\n\ndef onnisClaim : Prop :=\n  ∀ n : ℕ, 0 < n → (∃ r : ℕ, n = r ^ 2) →\n    onnisSequenceMember n → ¬ onnisFirstHit n 3\n\ndef wishpool_target_prop : Prop := onnisClaim\n",
+    "state": "preparing",
+    "target_digest": "4af503049c4cb93ca3c7be5f735cbe32b68ac303a4830afd6e813f8a3951e13c"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zeros in any digit position are dropped. A positive input has at least one nonzero digit and maps to a positive square.",
+      "clause": "digit-map",
+      "conclusion": "The resulting natural number is the single update specified in Section 1.2 of the paper.",
+      "definitions": "The decimal digit list retains repeated occurrences. The filter removes every zero and the product of the remaining entries is squared once.",
+      "dependencies": "Mathlib supplies the base-ten digit list and Lean’s list product multiplies the retained entries.",
+      "hypotheses": "The base ten and the exponent two are fixed. Positivity of the initial value is imposed in the claim.",
+      "nonvacuity": "The paper’s orbit from 375 begins with 11025, the square of the product of its three nonzero digits.",
+      "quantifiers": "The definition applies to each input natural number, and the enclosing conjecture uses it on positive inputs.",
+      "scope_and_credit": "Luca Onnis defines this map in Section 1.2. The conjecture and the later refutation concern this same map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Iteration zero is the original value, so one is already a member at index zero. The paper lists one as a member.",
+      "clause": "membership",
+      "conclusion": "An input is a member whenever one of its iterates is one. The first-hit clause governs the least index.",
+      "definitions": "The frozen predicate applies the repeated digit map to the starting value and tests equality to one.",
+      "dependencies": "The iterate operation comes from Mathlib and is applied to the frozen decimal square map.",
+      "hypotheses": "The surrounding claim supplies a positive starting value. The membership condition requires a finite hit.",
+      "nonvacuity": "The paper exhibits 375 as a member with a hit after three updates, and gives a contrasting loop from four.",
+      "quantifiers": "Membership of a given input existentially quantifies over natural iteration counts.",
+      "scope_and_credit": "This is the membership notion defined by Onnis in Section 1.2 for the exponent-two variant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial point participates in the exclusion test. A fixed point already equal to one therefore has first hitting time zero.",
+      "clause": "first-hit-three",
+      "conclusion": "For the candidate index three the two tests are a hit at three and absence of a hit at zero, one and two.",
+      "definitions": "First hitting combines equality at the candidate index with inequality at every earlier index. The claim specializes the candidate to three.",
+      "dependencies": "This predicate uses the same Mathlib iteration and the same decimal square map as the membership predicate.",
+      "hypotheses": "The initial value is positive in the enclosing claim, and the hypotheses allow any natural square root and any finite membership witness.",
+      "nonvacuity": "The orbit from 375 in Section 1.2 demonstrates a first hit at three. The separate square hypothesis belongs to the conjecture.",
+      "quantifiers": "The predicate takes natural numbers for the initial value and the candidate hitting index. It tests every natural index strictly below that candidate.",
+      "scope_and_credit": "The test formalizes what Onnis calls convergence length in Section 3, using the count of updates in his examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The starting value zero is excluded. One qualifies as a positive square and member but has first hitting time zero.",
+      "clause": "universal-conjecture",
+      "conclusion": "The target asserts the original universal prohibition. The fixed later declaration proves its negation through one square with an exact first hit at three.",
+      "definitions": "The claim uses the nonzero-decimal-digit square map, its finite-hit membership predicate, and its exact-first-hit predicate at index three.",
+      "dependencies": "The registered target is definitionally the claim shown in the manuscript. The companion solution relies on the fixed Trureturing refutation.",
+      "hypotheses": "The three antecedents are positivity, existence of a natural square root, and membership of Onnis’s sequence.",
+      "nonvacuity": "The paper’s square of 7152 reaches one and witnesses the antecedents. The later square of 235 witnesses the failure of the prohibition.",
+      "quantifiers": "The claim is universal over natural starting values. The root and the finite membership index are existential, and the earlier-index test is universal.",
+      "scope_and_credit": "Luca Onnis is the 2022 proposer. Trureturing has the archived formal refutation of all of Section 3 Conjecture 1, with historical priority undetermined.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d50658425faa56d83119443b0d91c0c37204732bc692d92da88dd8f9a407718f",
+  "repository": "lean4human/L4H-20261210-231643-951B-OnnisSquareThreeStepRefutation",
+  "reviewer_operation": "site-review-wQIkiG_3FVm4xvegpxKtI344dWfAEEVhRb-r4oYtyog",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese statements cover the complete Section 3 Conjecture 1 as framed by the definitions in Section 1.2. The digit map, finite membership, exact hitting time, positivity, arbitrary square root, and universal prohibition each appear in the frozen target. The prior-solution citation credits the fixed refutation of this same whole conjecture. The source’s convergence bound and digit-family questions have independent coordinates.",
+  "source_digest": "7b3f7f452488fb7e0465cb2207ae03a53eda2c5584a0f4aa367880717fe08293",
+  "target_id": "proposition"
+}
