@@ -24,6 +24,30 @@
           "value": "该问题检验特定数位迭代下任意正完全平方数的收敛长度限制。其解答有助于厘清任意平方数与前一次迭代所得平方数之间的关系，这与第 4 节另行提出的收敛上界有关。"
         }
       },
+      "review": {
+        "boundary_cases": "Positivity excludes zero as an initial value and a zero root cannot produce a positive square. One has first hitting time zero. A hit at step three counts only when the values at zero, one and two all differ from one.",
+        "correspondence": {
+          "conclusion": "Every such initial value fails to have first hitting time exactly three. The statements in the two languages both ask whether this universal prohibition holds.",
+          "correspondence": "The manuscript groups the three antecedents before the implication. Lean uses successive implications with the same three antecedents, then negates the first-hit predicate at three. The target names this universal claim.",
+          "definitions": "Section 1.2 squares the product of all nonzero decimal digits and repeats the resulting map. A finite orbit reaching one gives membership and the least hitting index gives its convergence length.",
+          "hypotheses": "The initial value is an arbitrary positive natural number, with some natural square root and some finite iterate that reaches one.",
+          "reviewer": "site-review-wQIkiG_3FVm4xvegpxKtI344dWfAEEVhRb-r4oYtyog",
+          "scope": "The registration covers the full Section 3 conjecture for arbitrary positive perfect squares. The Section 4 bound, digit-family claims, and variations of the exponent have separate source coordinates.",
+          "source_statement": "Section 3, Conjecture 1 on page 5 of Luca Onnis’s arXiv version 2203.03381v1 prohibits a perfect square in the sequence from having convergence length three."
+        },
+        "dependencies": "The frozen target uses Mathlib’s natural-number digits and iteration definitions and supplies its own predicates. The companion disproof invokes the fixed Trureturing declaration for the negation of the same claim.",
+        "domains": "The initial value is positive, the base is ten, and each digit occurrence contributes once when nonzero. Square roots and iteration indices are natural numbers, including zero.",
+        "evidence": {
+          "audit_sha256": "0be83180046c6550b4b32df3aaea1350a3f56a0c873865fe581ae2dcd93a7999",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d50658425faa56d83119443b0d91c0c37204732bc692d92da88dd8f9a407718f"
+        },
+        "nonvacuity": "Onnis gives the square of 7152 with an orbit reaching one in two steps. It satisfies the positivity, square and membership hypotheses. The archived disproof gives a separate square whose first hit is at three.",
+        "preparer": "site-publication-3a67ff4d80927d5035d69de1c078ce3400cb4046",
+        "reviewer": "site-review-wQIkiG_3FVm4xvegpxKtI344dWfAEEVhRb-r4oYtyog",
+        "source_sha256": "7b3f7f452488fb7e0465cb2207ae03a53eda2c5584a0f4aa367880717fe08293",
+        "target_digest": "4af503049c4cb93ca3c7be5f735cbe32b68ac303a4830afd6e813f8a3951e13c"
+      },
       "source": {
         "authors": [
           "Luca Onnis"
@@ -34,7 +58,7 @@
         "revision": "3a67ff4d80927d5035d69de1c078ce3400cb4046",
         "sha256": "7b3f7f452488fb7e0465cb2207ae03a53eda2c5584a0f4aa367880717fe08293"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4af503049c4cb93ca3c7be5f735cbe32b68ac303a4830afd6e813f8a3951e13c"
     }
   }
